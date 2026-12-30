@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RAG Intelligence Lab</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.55 system-ui, sans-serif;
+      --bg: #f4f6fa; --surface: #fff; --text: #182437; --muted: #46566c;
+      --line: #a9b6c8; --accent: #174aa5; --accent-text: white; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #111925; --surface: #202d3d;
+      --text: #f2f5fa; --muted: #c2cfdf; --line: #879bb2; --accent: #a8c8ff;
+      --accent-text: #102744; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    main { max-width: 900px; margin: auto; padding: 24px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 4px; }
+    h2 { font-size: 1.35rem; margin-top: 0; }
+    header p, .muted { color: var(--muted); }
+    section { background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 20px; margin: 20px 0; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; }
+    input, select, button { font: inherit; padding: 10px 12px; border: 1px solid
+      var(--line); border-radius: 6px; color: var(--text); background: var(--surface); }
+    input { width: 100%; }
+    button { background: var(--accent); color: var(--accent-text); font-weight: 650;
+      cursor: pointer; margin-top: 14px; min-height: 44px; }
+    button:disabled { opacity: .65; cursor: wait; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    article { border-top: 1px solid var(--line); padding: 12px 0; overflow-wrap: anywhere; }
+    #answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap: 12px; }
+    dt { color: var(--muted); } dd { margin: 0; font-size: 1.4rem; font-weight: 650; }
+  </style>
+</head>
+<body>
+<main>
+  <header><h1>RAG Intelligence Lab</h1><p>Local, evidence-based retrieval experiment.</p></header>
+  <section aria-labelledby="query-title">
+    <h2 id="query-title">Ask the corpus</h2>
+    <form id="query-form">
+      <label for="question">Question</label>
+      <input id="question" required maxlength="1000" autocomplete="off">
+      <label for="method">Retrieval method</label>
+      <select id="method"><option value="hybrid">Hybrid</option><option value="semantic">Semantic</option><option value="lexical">Lexical</option></select>
+      <div><button id="ask" type="submit">Find evidence</button></div>
+    </form>
+    <p id="query-status" role="status" aria-live="polite"></p>
+    <div id="result" hidden>
+      <h3>Evidence response</h3><p id="answer"></p>
+      <h3>Verified excerpts</h3><div id="sources"></div>
+    </div>
+  </section>
+  <section aria-labelledby="compare-title">
+    <h2 id="compare-title">Compare retrieval methods</h2>
+    <form id="compare-form">
+      <label for="compareQuery">Search query</label>
+      <input id="compareQuery" required maxlength="1000">
+      <button id="compare" type="submit">Compare</button>
+    </form>
+    <p id="compare-status" role="status" aria-live="polite"></p>
+    <div id="compareResults"></div>
+  </section>
+  <section aria-labelledby="stats-title">
+    <h2 id="stats-title">Corpus status</h2>
+    <dl><div><dt>Documents</dt><dd id="statDocs">—</dd></div>
+      <div><dt>Chunks</dt><dd id="statChunks">—</dd></div>
+      <div><dt>Status</dt><dd id="statStatus" role="status">Loading…</dd></div></dl>
+  </section>
+</main>
+<script>
+const el = (id) => document.getElementById(id);
+function textElement(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = String(text);
+  return node;
+}
+async function request(path, data) {
+  const response = await fetch(path, data === undefined ? {} : {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
+  });
+  if (!response.ok) throw new Error('Request failed (' + response.status + ')');
+  return response.json();
+}
+el('query-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  el('ask').disabled = true;
+  el('query-status').textContent = 'Searching the corpus…';
+  el('result').hidden = true;
+  el('sources').replaceChildren();
+  try {
+    const data = await request('/api/query', {question: el('question').value, method: el('method').value});
+    el('answer').textContent = data.answer;
+    for (const citation of data.citations || []) {
+      const article = document.createElement('article');
+      article.append(textElement('strong', 'Source ' + citation.rank + ' · ' + citation.chunk_id),
+        textElement('p', citation.text));
+      el('sources').append(article);
+    }
+    el('result').hidden = false;
+    el('query-status').textContent = data.abstained ? 'Insufficient evidence.' : 'Evidence found.';
+  } catch (error) {
+    el('query-status').textContent = error.message;
+  } finally { el('ask').disabled = false; }
+});
+el('compare-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  el('compare').disabled = true;
+  el('compare-status').textContent = 'Comparing…';
+  el('compareResults').replaceChildren();
+  try {
+    const data = await request('/api/compare', {query: el('compareQuery').value});
+    for (const [method, results] of Object.entries(data.results)) {
+      const article = document.createElement('article');
+      article.append(textElement('h3', method));
+      for (const r of results) {
+        article.append(textElement('p', r.chunk_id + ' · score: ' + Number(r.score).toFixed(4)));
+      }
+      el('compareResults').append(article);
+    }
+    el('compare-status').textContent = 'Comparison complete.';
+  } catch (error) {
+    el('compare-status').textContent = error.message;
+  } finally { el('compare').disabled = false; }
+});
+request('/api/stats').then(data => {
+  el('statDocs').textContent = data.store_stats.documents;
+  el('statChunks').textContent = data.store_stats.chunks;
+  el('statStatus').textContent = 'Ready';
+}).catch(() => { el('statStatus').textContent = 'Unavailable'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+{
+  "dataset_sha256": "8a26057077f6a44b11ef5bfb04a187aad8c9b886154239dc97fd6409b1c2f6bd",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "documents": 12,
+  "chunks": 12,
+  "queries": 24,
+  "reference_count": 24,
+  "reference_coverage": 1,
+  "indexing_ms": 179.27459999918938,
+  "summary": [
+    {
+      "mode": "lexical",
+      "split": "dev",
+      "answerable": 6,
+      "unanswerable": 0,
+      "unanswerable_with_results": 0,
+      "median_latency_ms": 0.4000000008090865,
+      "metrics": {
+        "1": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "ndcg": 0.6666666666666666
+        },
+        "3": {
+          "precision": 0.2777777777777778,
+          "recall": 0.8333333333333334,
+          "mrr": 0.75,
+          "ndcg": 0.7718216255952429
+        },
+        "5": {
+          "precision": 0.16666666666666669,
+          "recall": 0.8333333333333334,
+          "mrr": 0.75,
+          "ndcg": 0.7718216255952429
+        }
+      }
+    },
+    {
+      "mode": "lexical",
+      "split": "held_out",
+      "answerable": 12,
+      "unanswerable": 0,
+      "unanswerable_with_results": 0,
+      "median_latency_ms": 0.4440499997144798,
+      "metrics": {
+        "1": {
+          "precision": 0.5833333333333334,
+          "recall": 0.5833333333333334,
+          "mrr": 0.5833333333333334,
+          "ndcg": 0.5833333333333334
+        },
+        "3": {
+          "precision": 0.25,
+          "recall": 0.75,
+          "mrr": 0.6666666666666666,
+          "ndcg": 0.6884882922619096
+        },
+        "5": {
+          "precision": 0.15000000000000002,
+          "recall": 0.75,
+          "mrr": 0.6666666666666666,
+          "ndcg": 0.6884882922619096
+        }
+      }
+    },
+    {
+      "mode": "lexical",
+      "split": "adversarial",
+      "answerable": 4,
+      "unanswerable": 2,
+      "unanswerable_with_results": 2,
+      "median_latency_ms": 0.48785000035422854,
+      "metrics": {
+        "1": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "mrr": 0.5,
+          "ndcg": 0.5
+        },
+        "3": {
+          "precision": 0.41666666666666663,
+          "recall": 0.75,
+          "mrr": 0.625,
+          "ndcg": 0.6577324383928644
+        },
+        "5": {
+          "precision": 0.25,
+          "recall": 0.75,
+          "mrr": 0.625,
+          "ndcg": 0.6577324383928644
+        }
+      }
+    },
+    {
+      "mode": "semantic",
+      "split": "dev",
+      "answerable": 6,
+      "unanswerable": 0,
+      "unanswerable_with_results": 0,
+      "median_latency_ms": 22.77799999956187,
+      "metrics": {
+        "1": {
+          "precision": 1,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1
+        }
+      }
+    },
+    {
+      "mode": "semantic",
+      "split": "held_out",
+      "answerable": 12,
+      "unanswerable": 0,
+      "unanswerable_with_results": 0,
+      "median_latency_ms": 26.076000000102795,
+      "metrics": {
+        "1": {
+          "precision": 1,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1,
+          "mrr": 1,
+          "ndcg": 1
+        }
+      }
+    },
+    {
+      "mode": "semantic",
+      "split": "adversarial",
+      "answerable": 4,
+      "unanswerable": 2,
+      "unanswerable_with_results": 2,
+      "median_latency_ms": 25.48064999973576,
+      "metrics": {
+        "1": {
+          "precision": 0.75,
+          "recall": 0.5,
+          "mrr": 0.75,
+          "ndcg": 0.75
+        },
+        "3": {
+          "precision": 0.5,
+          "recall": 1,
+          "mrr": 0.875,
+          "ndcg": 0.9077324383928644
+        },
+        "5": {
+          "precision": 0.30000000000000004,
+          "recall": 1,
+          "mrr": 0.875,
+          "ndcg": 0.9077324383928644
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "split": "dev",
+      "answerable": 6,
+      "unanswerable": 0,
+      "unanswerable_with_results": 0,
+      "median_latency_ms": 26.35649999956513,
+      "metrics": {
+        "1": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "mrr": 0.8333333333333334,
+          "ndcg": 0.8333333333333334
+        },
+        "3": {
+          "precision": 0.2777777777777778,
+          "recall": 0.8333333333333334,
+          "mrr": 0.8333333333333334,
+          "ndcg": 0.8333333333333334
+        },
+        "5": {
+          "precision": 0.16666666666666669,
+          "recall": 0.8333333333333334,
+          "mrr": 0.8333333333333334,
+          "ndcg": 0.8333333333333334
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "split": "held_out",
+      "answerable": 12,
+      "unanswerable": 0,
+      "unanswerable_with_results": 0,
+      "median_latency_ms": 22.745149999536807,
+      "metrics": {
+        "1": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "mrr": 0.75,
+          "ndcg": 0.75
+        },
+        "3": {
+          "precision": 0.25,
+          "recall": 0.75,
+          "mrr": 0.75,
+          "ndcg": 0.75
+        },
+        "5": {
+          "precision": 0.16666666666666669,
+          "recall": 0.8333333333333334,
+          "mrr": 0.7708333333333334,
+          "ndcg": 0.7858897131727828
+        }
+      }
+    },
+    {
+      "mode": "hybrid",
+      "split": "adversarial",
+      "answerable": 4,
+      "unanswerable": 2,
+      "unanswerable_with_results": 2,
+      "median_latency_ms": 28.037449999828823,
+      "metrics": {
+        "1": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "mrr": 0.5,
+          "ndcg": 0.5
+        },
+        "3": {
+          "precision": 0.5,
+          "recall": 1,
+          "mrr": 0.7083333333333334,
+          "ndcg": 0.7827324383928644
+        },
+        "5": {
+          "precision": 0.30000000000000004,
+          "recall": 1,
+          "mrr": 0.7083333333333334,
+          "ndcg": 0.7827324383928644
+        }
+      }
+    }
+  ],
+  "replay": {
+    "rankings_identical": true,
+    "qrels_identical": true,
+    "metrics_identical": true,
+    "rankings_compared": 72
+  }
+}

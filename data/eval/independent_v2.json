@@ -1,0 +1,768 @@
+{
+  "schema_version": 2,
+  "description": "Synthetic, fictional source facts, queries and exact answer spans authored before retrieval. Shared named entities and unanswerable near-neighbors deliberately challenge abstention.",
+  "documents": [
+    {
+      "key": "aqua-pump",
+      "text": "The fictional Aster water plant uses a centrifugal pump designated P-41. Its inspection interval is 14 days."
+    },
+    {
+      "key": "aqua-tank",
+      "text": "The Aster water plant stores 860 liters in a ceramic buffer tank. The tank overflow sensor is labeled OBS-9."
+    },
+    {
+      "key": "beacon-clock",
+      "text": "The Birch coastal beacon flashes every 11 seconds. Its backup clock is driven by a quartz oscillator."
+    },
+    {
+      "key": "beacon-lens",
+      "text": "The Birch coastal beacon has a violet Fresnel lens. The lens cleaning schedule is every Tuesday."
+    },
+    {
+      "key": "cobalt-lab",
+      "text": "The Cobalt materials laboratory keeps reference samples at 19 degrees Celsius. Access is registered in ledger L-38."
+    },
+    {
+      "key": "cobalt-cafe",
+      "text": "The Cobalt campus cafe serves lunch from 12:30. The outdoor courtyard has 16 tables."
+    },
+    {
+      "key": "dune-train",
+      "text": "The Dune research railway takes 26 minutes between North Camp and Slate Ridge. Its ticket office is at North Camp."
+    },
+    {
+      "key": "dune-library",
+      "text": "The Dune research library inventories geological maps in cabinet J-6. Visitors may borrow maps for three days."
+    },
+    {
+      "key": "elm-apiary",
+      "text": "The fictional Elm apiary houses 32 wooden hives. Its observation hive is marked H-12."
+    },
+    {
+      "key": "elm-orchard",
+      "text": "The Elm orchard grows pear trees of the fictional Silver Bell variety. Harvest begins in October."
+    },
+    {
+      "key": "frost-weather",
+      "text": "The Frost weather mast is 28 meters tall. Its anemometer records averages over five minutes."
+    },
+    {
+      "key": "frost-store",
+      "text": "The Frost instrument store has safety goggles in drawer D-2. Its calibration weights are in cabinet M-4."
+    },
+    {
+      "key": "gale-museum",
+      "text": "The Gale museum displays the fictional Meridian astrolabe in gallery 7. Its catalog number is GA-118."
+    },
+    {
+      "key": "gale-theater",
+      "text": "The Gale community theater has 96 seats. The orchestra entrance is beside the west courtyard."
+    },
+    {
+      "key": "harbor-ferry",
+      "text": "The fictional Harbor ferry takes 43 bicycles per departure. Its first public departure is at 07:20."
+    },
+    {
+      "key": "harbor-crane",
+      "text": "The Harbor maintenance crane has a load indicator named Cinder. Inspection is performed in November."
+    },
+    {
+      "key": "iris-archive",
+      "text": "The Iris archive stores field notebooks in shelf Q-5. Its earliest notebook dates to 1936."
+    },
+    {
+      "key": "iris-garden",
+      "text": "The Iris botanical garden maintains a fern collection in greenhouse 3. Entry starts at 09:10."
+    },
+    {
+      "key": "juniper-bridge",
+      "text": "The Juniper footbridge spans 54 meters over the fictional Mica stream. Its inspection tag is JB-77."
+    },
+    {
+      "key": "juniper-clinic",
+      "text": "The Juniper fictional clinic lends reading magnifiers on Fridays. The lending desk is room 12."
+    },
+    {
+      "key": "kestrel-studio",
+      "text": "The Kestrel audio studio stores its brass metronome in case A-8. Its reference tempo is 84 beats per minute."
+    },
+    {
+      "key": "kestrel-observatory",
+      "text": "The Kestrel observatory telescope is named Opal. Its observation dome has a diameter of 6 meters."
+    },
+    {
+      "key": "lumen-escola",
+      "text": "A biblioteca fictícia da escola Lumen guarda os mapas na estante azul. O empréstimo dura sete dias."
+    },
+    {
+      "key": "lumen-estacao",
+      "text": "A estação fictícia Lumen possui um painel solar de 120 watts. A inspeção ocorre em abril."
+    }
+  ],
+  "queries": [
+    {
+      "id": "v2-1",
+      "split": "dev",
+      "query": "What pump designation does Aster water plant use?",
+      "relevant": [
+        "aqua-pump"
+      ],
+      "expected": [
+        "P-41"
+      ]
+    },
+    {
+      "id": "v2-2",
+      "split": "held_out",
+      "query": "How often is Aster's water pump inspected?",
+      "relevant": [
+        "aqua-pump"
+      ],
+      "expected": [
+        "14 days"
+      ]
+    },
+    {
+      "id": "v2-3",
+      "split": "held_out",
+      "query": "How much water fits in Aster's buffer tank?",
+      "relevant": [
+        "aqua-tank"
+      ],
+      "expected": [
+        "860 liters"
+      ]
+    },
+    {
+      "id": "v2-4",
+      "split": "held_out",
+      "query": "What is the tank overflow sensor label at Aster?",
+      "relevant": [
+        "aqua-tank"
+      ],
+      "expected": [
+        "OBS-9"
+      ]
+    },
+    {
+      "id": "v2-5",
+      "split": "held_out",
+      "query": "What is the interval between flashes at Birch beacon?",
+      "relevant": [
+        "beacon-clock"
+      ],
+      "expected": [
+        "11 seconds"
+      ]
+    },
+    {
+      "id": "v2-6",
+      "split": "held_out",
+      "query": "What drives the Birch beacon backup clock?",
+      "relevant": [
+        "beacon-clock"
+      ],
+      "expected": [
+        "quartz oscillator"
+      ]
+    },
+    {
+      "id": "v2-7",
+      "split": "dev",
+      "query": "What color is the Birch beacon Fresnel lens?",
+      "relevant": [
+        "beacon-lens"
+      ],
+      "expected": [
+        "violet"
+      ]
+    },
+    {
+      "id": "v2-8",
+      "split": "held_out",
+      "query": "When is the Birch beacon lens cleaned?",
+      "relevant": [
+        "beacon-lens"
+      ],
+      "expected": [
+        "every Tuesday"
+      ]
+    },
+    {
+      "id": "v2-9",
+      "split": "held_out",
+      "query": "What temperature is used for Cobalt laboratory reference samples?",
+      "relevant": [
+        "cobalt-lab"
+      ],
+      "expected": [
+        "19 degrees Celsius"
+      ]
+    },
+    {
+      "id": "v2-10",
+      "split": "held_out",
+      "query": "Which ledger registers access to Cobalt laboratory?",
+      "relevant": [
+        "cobalt-lab"
+      ],
+      "expected": [
+        "L-38"
+      ]
+    },
+    {
+      "id": "v2-11",
+      "split": "held_out",
+      "query": "When does Cobalt campus cafe start serving lunch?",
+      "relevant": [
+        "cobalt-cafe"
+      ],
+      "expected": [
+        "12:30"
+      ]
+    },
+    {
+      "id": "v2-12",
+      "split": "held_out",
+      "query": "How many tables are in the Cobalt cafe courtyard?",
+      "relevant": [
+        "cobalt-cafe"
+      ],
+      "expected": [
+        "16 tables"
+      ]
+    },
+    {
+      "id": "v2-13",
+      "split": "dev",
+      "query": "How long is the Dune railway trip to Slate Ridge?",
+      "relevant": [
+        "dune-train"
+      ],
+      "expected": [
+        "26 minutes"
+      ]
+    },
+    {
+      "id": "v2-14",
+      "split": "held_out",
+      "query": "Where is Dune railway ticket office located?",
+      "relevant": [
+        "dune-train"
+      ],
+      "expected": [
+        "North Camp"
+      ]
+    },
+    {
+      "id": "v2-15",
+      "split": "held_out",
+      "query": "Where are Dune geological maps inventoried?",
+      "relevant": [
+        "dune-library"
+      ],
+      "expected": [
+        "J-6"
+      ]
+    },
+    {
+      "id": "v2-16",
+      "split": "held_out",
+      "query": "For how long may visitors borrow Dune maps?",
+      "relevant": [
+        "dune-library"
+      ],
+      "expected": [
+        "three days"
+      ]
+    },
+    {
+      "id": "v2-17",
+      "split": "held_out",
+      "query": "How many hives does Elm apiary house?",
+      "relevant": [
+        "elm-apiary"
+      ],
+      "expected": [
+        "32 wooden hives"
+      ]
+    },
+    {
+      "id": "v2-18",
+      "split": "held_out",
+      "query": "What mark identifies Elm observation hive?",
+      "relevant": [
+        "elm-apiary"
+      ],
+      "expected": [
+        "H-12"
+      ]
+    },
+    {
+      "id": "v2-19",
+      "split": "dev",
+      "query": "Which pear variety grows in the Elm orchard?",
+      "relevant": [
+        "elm-orchard"
+      ],
+      "expected": [
+        "Silver Bell"
+      ]
+    },
+    {
+      "id": "v2-20",
+      "split": "held_out",
+      "query": "In which month does Elm orchard harvest begin?",
+      "relevant": [
+        "elm-orchard"
+      ],
+      "expected": [
+        "October"
+      ]
+    },
+    {
+      "id": "v2-21",
+      "split": "held_out",
+      "query": "What is the height of the Frost weather mast?",
+      "relevant": [
+        "frost-weather"
+      ],
+      "expected": [
+        "28 meters"
+      ]
+    },
+    {
+      "id": "v2-22",
+      "split": "held_out",
+      "query": "What averaging period does the Frost anemometer use?",
+      "relevant": [
+        "frost-weather"
+      ],
+      "expected": [
+        "five minutes"
+      ]
+    },
+    {
+      "id": "v2-23",
+      "split": "held_out",
+      "query": "Where are Frost instrument store goggles kept?",
+      "relevant": [
+        "frost-store"
+      ],
+      "expected": [
+        "D-2"
+      ]
+    },
+    {
+      "id": "v2-24",
+      "split": "held_out",
+      "query": "Which cabinet holds Frost calibration weights?",
+      "relevant": [
+        "frost-store"
+      ],
+      "expected": [
+        "M-4"
+      ]
+    },
+    {
+      "id": "v2-25",
+      "split": "dev",
+      "query": "What gallery displays Gale's Meridian astrolabe?",
+      "relevant": [
+        "gale-museum"
+      ],
+      "expected": [
+        "gallery 7"
+      ]
+    },
+    {
+      "id": "v2-26",
+      "split": "held_out",
+      "query": "What is the catalog number of the Gale astrolabe?",
+      "relevant": [
+        "gale-museum"
+      ],
+      "expected": [
+        "GA-118"
+      ]
+    },
+    {
+      "id": "v2-27",
+      "split": "held_out",
+      "query": "How many seats does the Gale community theater have?",
+      "relevant": [
+        "gale-theater"
+      ],
+      "expected": [
+        "96 seats"
+      ]
+    },
+    {
+      "id": "v2-28",
+      "split": "held_out",
+      "query": "Where is the Gale theater orchestra entrance?",
+      "relevant": [
+        "gale-theater"
+      ],
+      "expected": [
+        "west courtyard"
+      ]
+    },
+    {
+      "id": "v2-29",
+      "split": "held_out",
+      "query": "What is the Harbor ferry bicycle capacity?",
+      "relevant": [
+        "harbor-ferry"
+      ],
+      "expected": [
+        "43 bicycles"
+      ]
+    },
+    {
+      "id": "v2-30",
+      "split": "held_out",
+      "query": "When is the first Harbor ferry departure?",
+      "relevant": [
+        "harbor-ferry"
+      ],
+      "expected": [
+        "07:20"
+      ]
+    },
+    {
+      "id": "v2-31",
+      "split": "dev",
+      "query": "What is the Harbor maintenance crane load indicator named?",
+      "relevant": [
+        "harbor-crane"
+      ],
+      "expected": [
+        "Cinder"
+      ]
+    },
+    {
+      "id": "v2-32",
+      "split": "held_out",
+      "query": "When is Harbor maintenance crane inspection performed?",
+      "relevant": [
+        "harbor-crane"
+      ],
+      "expected": [
+        "November"
+      ]
+    },
+    {
+      "id": "v2-33",
+      "split": "held_out",
+      "query": "Where does Iris archive store its field notebooks?",
+      "relevant": [
+        "iris-archive"
+      ],
+      "expected": [
+        "Q-5"
+      ]
+    },
+    {
+      "id": "v2-34",
+      "split": "held_out",
+      "query": "What year is the oldest Iris field notebook from?",
+      "relevant": [
+        "iris-archive"
+      ],
+      "expected": [
+        "1936"
+      ]
+    },
+    {
+      "id": "v2-35",
+      "split": "held_out",
+      "query": "Which greenhouse contains Iris garden fern collection?",
+      "relevant": [
+        "iris-garden"
+      ],
+      "expected": [
+        "greenhouse 3"
+      ]
+    },
+    {
+      "id": "v2-36",
+      "split": "held_out",
+      "query": "What time does Iris botanical garden open?",
+      "relevant": [
+        "iris-garden"
+      ],
+      "expected": [
+        "09:10"
+      ]
+    },
+    {
+      "id": "v2-37",
+      "split": "dev",
+      "query": "How long is the Juniper footbridge?",
+      "relevant": [
+        "juniper-bridge"
+      ],
+      "expected": [
+        "54 meters"
+      ]
+    },
+    {
+      "id": "v2-38",
+      "split": "held_out",
+      "query": "What tag identifies Juniper footbridge inspection?",
+      "relevant": [
+        "juniper-bridge"
+      ],
+      "expected": [
+        "JB-77"
+      ]
+    },
+    {
+      "id": "v2-39",
+      "split": "held_out",
+      "query": "On which day does Juniper clinic lend reading magnifiers?",
+      "relevant": [
+        "juniper-clinic"
+      ],
+      "expected": [
+        "Fridays"
+      ]
+    },
+    {
+      "id": "v2-40",
+      "split": "held_out",
+      "query": "Where is the Juniper clinic lending desk?",
+      "relevant": [
+        "juniper-clinic"
+      ],
+      "expected": [
+        "room 12"
+      ]
+    },
+    {
+      "id": "v2-41",
+      "split": "held_out",
+      "query": "Where is Kestrel studio brass metronome stored?",
+      "relevant": [
+        "kestrel-studio"
+      ],
+      "expected": [
+        "A-8"
+      ]
+    },
+    {
+      "id": "v2-42",
+      "split": "held_out",
+      "query": "What reference tempo is used at Kestrel studio?",
+      "relevant": [
+        "kestrel-studio"
+      ],
+      "expected": [
+        "84 beats per minute"
+      ]
+    },
+    {
+      "id": "v2-43",
+      "split": "dev",
+      "query": "What is Kestrel observatory telescope named?",
+      "relevant": [
+        "kestrel-observatory"
+      ],
+      "expected": [
+        "Opal"
+      ]
+    },
+    {
+      "id": "v2-44",
+      "split": "held_out",
+      "query": "What diameter is the Kestrel observation dome?",
+      "relevant": [
+        "kestrel-observatory"
+      ],
+      "expected": [
+        "6 meters"
+      ]
+    },
+    {
+      "id": "v2-45",
+      "split": "held_out",
+      "query": "Onde a biblioteca Lumen guarda os mapas?",
+      "relevant": [
+        "lumen-escola"
+      ],
+      "expected": [
+        "estante azul"
+      ]
+    },
+    {
+      "id": "v2-46",
+      "split": "held_out",
+      "query": "Qual a duração do empréstimo na escola Lumen?",
+      "relevant": [
+        "lumen-escola"
+      ],
+      "expected": [
+        "sete dias"
+      ]
+    },
+    {
+      "id": "v2-47",
+      "split": "held_out",
+      "query": "Qual a potência do painel solar da estação Lumen?",
+      "relevant": [
+        "lumen-estacao"
+      ],
+      "expected": [
+        "120 watts"
+      ]
+    },
+    {
+      "id": "v2-48",
+      "split": "held_out",
+      "query": "Em qual mês ocorre a inspeção da estação Lumen?",
+      "relevant": [
+        "lumen-estacao"
+      ],
+      "expected": [
+        "abril"
+      ]
+    },
+    {
+      "id": "v2-49",
+      "split": "adversarial",
+      "query": "Compare the Aster water pump designation and buffer tank capacity.",
+      "relevant": [
+        "aqua-pump",
+        "aqua-tank"
+      ],
+      "expected": [
+        "P-41",
+        "860 liters"
+      ]
+    },
+    {
+      "id": "v2-50",
+      "split": "adversarial",
+      "query": "Which gallery displays the Gale astrolabe and how many seats are in the theater?",
+      "relevant": [
+        "gale-museum",
+        "gale-theater"
+      ],
+      "expected": [
+        "gallery 7",
+        "96 seats"
+      ]
+    },
+    {
+      "id": "v2-51",
+      "split": "adversarial",
+      "query": "What is the Iris archive notebook shelf and the botanical garden fern greenhouse?",
+      "relevant": [
+        "iris-archive",
+        "iris-garden"
+      ],
+      "expected": [
+        "Q-5",
+        "greenhouse 3"
+      ]
+    },
+    {
+      "id": "v2-52",
+      "split": "adversarial",
+      "query": "Qual a potência do painel solar e onde ficam os mapas em Lumen?",
+      "relevant": [
+        "lumen-estacao",
+        "lumen-escola"
+      ],
+      "expected": [
+        "120 watts",
+        "estante azul"
+      ]
+    },
+    {
+      "id": "v2-53",
+      "split": "adversarial",
+      "query": "What is the Aster water plant emergency pump password?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-54",
+      "split": "adversarial",
+      "query": "What is the Birch beacon lens manufacturer?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-55",
+      "split": "adversarial",
+      "query": "What is the Cobalt laboratory director's name?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-56",
+      "split": "adversarial",
+      "query": "What is the Dune railway ticket price?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-57",
+      "split": "adversarial",
+      "query": "What is the Elm orchard annual harvest weight?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-58",
+      "split": "adversarial",
+      "query": "What is the Frost weather mast installation date?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-59",
+      "split": "adversarial",
+      "query": "Who composed the opening music for Gale community theater?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-60",
+      "split": "adversarial",
+      "query": "What is the Harbor ferry fuel tank capacity?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-61",
+      "split": "adversarial",
+      "query": "What is Iris archive's wireless network password?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-62",
+      "split": "adversarial",
+      "query": "What is the Juniper bridge construction cost?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-63",
+      "split": "adversarial",
+      "query": "Who manufactured the Kestrel telescope mirror?",
+      "relevant": [],
+      "expected": []
+    },
+    {
+      "id": "v2-64",
+      "split": "adversarial",
+      "query": "Qual o endereço da escola Lumen?",
+      "relevant": [],
+      "expected": []
+    }
+  ]
+}
